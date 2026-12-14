@@ -168,15 +168,13 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 36px); }
 .hero__meta .icon { width: 17px; height: 17px; fill: var(--accent); --ic2: var(--primary-fg); }
 .hero__approvals { margin-top: 1.25rem; font-size: .72rem; line-height: 1.7; font-weight: 300; letter-spacing: .02em; color: rgba(248, 245, 240, .62); }
 .hero__approvals a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
-.approval-card { display: flex; align-items: center; gap: .85rem; width: fit-content; max-width: 100%; margin-top: 1.5rem; padding: .65rem .9rem; background: #fff; border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 14px 34px rgba(21, 28, 84, .22); }
-.approval-card__logo { height: 34px; width: auto; flex: none; }
-.approval-card__text { display: flex; flex-direction: column; gap: 1px; padding-left: .85rem; border-left: 1px solid var(--border); min-width: 0; }
+.approval-card { display: flex; align-items: center; gap: .85rem; width: fit-content; max-width: 100%; margin-top: 1.5rem; padding: .75rem 1.1rem; background: #fff; border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 14px 34px rgba(21, 28, 84, .22); }
+.approval-card__text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
 .approval-card__label { font-size: .6rem; letter-spacing: .02em; color: var(--muted-fg); }
 .approval-card__val { font-size: .8rem; font-weight: 700; line-height: 1.32; color: var(--primary); overflow-wrap: anywhere; }
 .approval-card__link { margin-top: 1px; font-size: .64rem; color: var(--gold); text-decoration: none; overflow-wrap: anywhere; }
 .approval-card__link:hover { text-decoration: underline; text-underline-offset: 2px; }
 @media (max-width: 560px){
-  .approval-card__logo { height: 28px; }
   .approval-card__val { font-size: .74rem; }
 }
 .hero__actions { margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: .75rem; }
