@@ -466,6 +466,11 @@ body.modal-open { overflow: hidden; }
 .footer p { margin: 0 auto; max-width: 48rem; text-align: center; font-size: .75rem; line-height: 1.625; font-weight: 300; color: rgba(42, 43, 58, .6); }
 .footer .copy { margin-top: 1.5rem; max-width: none; border-top: 1px solid var(--border); padding-top: 1.5rem; font-size: .65rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted-fg); font-weight: 400; }
 @media (min-width: 1024px) { .footer { padding: 3.5rem 3rem; } }
+@media (max-width: 640px) {
+  .footer__meta { flex-direction: column; align-items: flex-start; gap: .9rem; width: fit-content; max-width: 100%; margin-left: auto; margin-right: auto; }
+  .footer__meta span { max-width: 100%; align-items: flex-start; text-align: left; }
+  .footer__meta .icon { flex: none; margin-top: 2px; }
+}
 
 /* ---------- floating ---------- */
 .side-enquire {
