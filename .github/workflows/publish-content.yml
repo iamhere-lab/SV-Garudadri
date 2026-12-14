@@ -1,0 +1,42 @@
+name: Publish website content from Google Sheet
+
+# Rebuilds index.html + config.js from the content Google Sheet and commits
+# any change, so Vercel redeploys. Runs on a schedule and can be run manually.
+on:
+  schedule:
+    - cron: "*/15 * * * *"   # every 15 minutes (GitHub may delay under load)
+  workflow_dispatch: {}       # "Run workflow" button for an instant publish
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-content
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      # Public CSV export of "S.V. Garudadri — Website Content" (link-readable sheet).
+      CONTENT_CSV_URL: "https://docs.google.com/spreadsheets/d/1Hbl9rqcaEV5tPMyDR8dH94Fn0ttDcvnJV_XgjWGEeCA/export?format=csv&gid=0"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Build site from sheet
+        run: node content-src/build.js
+
+      - name: Commit & push if changed
+        run: |
+          if git diff --quiet -- index.html assets/js/config.js; then
+            echo "No content changes."
+            exit 0
+          fi
+          git config user.name  "svgarudadri-content-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add index.html assets/js/config.js
+          git commit -m "Content: publish latest values from Google Sheet"
+          git push
